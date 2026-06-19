@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   ImpactLab brand tokens (Tailwind v4 @theme → utilities like bg-bg, text-ink)
+   Light theme: white canvas, light-blue tints, derived from the logo
+   (#c3e9fc / #baeff9 light blue, #3d6086 deep slate-blue).
+--------------------------------------------------------------------------- */
+@theme {
+  --color-bg: #ffffff;
+  --color-surface: #eef6fe; /* light-blue tinted card */
+  --color-surface-2: #e0f0fb; /* deeper blue tint */
+  --color-border: #d3e6f4; /* light-blue border */
+
+  --color-ink: #15233a; /* near-navy slate — headings & body */
+  --color-muted: #3d6086; /* muted slate-blue — secondary text */
+  --color-faint: #7d97b6; /* fainter labels */
+
+  /* Accent ramp: royal blue → deep slate (readable on white). The pale
+     #c3e9fc/#baeff9 light blues live in surfaces, glows and badges. */
+  --color-cyan: #2563eb;
+  --color-indigo: #3d6086;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --shadow-glow: 0 0 0 1px rgba(125, 211, 252, 0.6),
+    0 22px 55px -28px rgba(45, 96, 134, 0.3);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(125, 211, 252, 0.5);
+  color: var(--color-ink);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+--------------------------------------------------------------------------- */
+
+/* Royal-blue → slate text gradient for headline highlights */
+.text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-cyan),
+    var(--color-indigo)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle dot-grid background overlay */
+.bg-grid {
+  background-image: radial-gradient(
+    rgba(45, 96, 134, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 40px 40px;
+}
+
+/* Light-blue card surface with soft shadow */
+.glass {
+  background: linear-gradient(180deg, #f6fbfe, #e9f4fd);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 2px rgba(45, 96, 134, 0.05),
+    0 12px 30px -18px rgba(45, 96, 134, 0.22);
+}
+
+/* Glow ring (featured cards / CTA panel) */
+.glow-ring {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ---------------------------------------------------------------------------
+   Keyframes — gentle ambient motion (decorative only)
+--------------------------------------------------------------------------- */
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-aurora {
+  animation: aurora 14s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-aurora,
+  .animate-float-slow {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
