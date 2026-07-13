@@ -59,9 +59,9 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full overflow-x-hidden antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-bg text-ink">
+      <body className="flex min-h-full flex-col overflow-x-hidden bg-bg text-ink">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

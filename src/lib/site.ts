@@ -25,8 +25,7 @@ export const site = {
   /** Google Form participants fill out to register. */
   applyUrl: "https://forms.gle/hFkH2FtCKsUssZwj8",
   contacts: {
-    /** Placeholder — swap for the real WhatsApp number when it's ready. */
-    whatsapp: "+7 777 777 77 77",
+    whatsapp: "+7 771 852 41 01",
     instagram: "https://www.instagram.com/impact1ab",
   },
 } as const;
