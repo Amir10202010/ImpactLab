@@ -1,9 +1,10 @@
 /**
- * Central configuration for the ImpactLab landing site.
+ * Central configuration for the ImpactLab hackathon site.
  *
  * Everything an organizer might want to change without touching components
- * lives here: the hackathon date powering the countdown, the application
- * form link, navigation, and the content of the data-driven sections.
+ * lives here: the registration deadline powering the countdown, the
+ * registration form link, navigation, and the content of the data-driven
+ * sections.
  */
 
 export const site = {
@@ -11,24 +12,27 @@ export const site = {
   /** Short, strong slogan about medical innovation in Kazakhstan. */
   tagline: "Медицинские инновации, рождённые в Казахстане",
   description:
-    "ImpactLab — молодёжная инициатива учеников NIS, BIL и РФМШ. Мы строим хакатоны, вебинары и проекты в сфере здравоохранения, которые меняют то, как Казахстан думает о медицине.",
+    "ImpactLab Hackathon — медицинский хакатон от молодёжной инициативы учеников NIS, BIL и РФМШ. Собери команду, реши реальную проблему здравоохранения и презентуй проект перед жюри.",
   /**
-   * Target moment for the first hackathon countdown.
-   * ISO 8601 with the Almaty offset (+05:00). Change this one line to retarget
-   * the timer.
+   * Target moment for the registration-deadline countdown.
+   * ISO 8601 with the Almaty offset (+05:00). Change this one line to
+   * retarget the timer.
    */
-  hackathonDate: "2026-07-01T10:00:00+05:00",
+  hackathonDate: "2026-08-05T23:59:00+05:00",
   /** Human-readable label shown beside the countdown (kept in sync manually). */
-  hackathonLabel: "1 июля 2026",
-  hackathonLocation: "Алматы, Казахстан",
-  /** Placeholder Google Form — replace with the real application link. */
-  applyUrl: "https://forms.gle/your-google-form-placeholder",
+  hackathonLabel: "Регистрация до 5 августа 2026",
+  hackathonLocation: "Астана, Казахстан",
+  /** Google Form participants fill out to register. */
+  applyUrl: "https://forms.gle/hFkH2FtCKsUssZwj8",
   contacts: {
-    email: "hello@impactlab.kz",
-    instagram: "https://instagram.com/impactlab.kz",
-    telegram: "https://t.me/impactlab_kz",
+    /** Placeholder — swap for the real WhatsApp number when it's ready. */
+    whatsapp: "+7 777 777 77 77",
+    instagram: "https://www.instagram.com/impact1ab",
   },
 } as const;
+
+/** wa.me deep link built from the configured WhatsApp number. */
+export const whatsappUrl = `https://wa.me/${site.contacts.whatsapp.replace(/[^\d]/g, "")}`;
 
 export const navLinks = [
   { href: "/", label: "Главная" },
@@ -37,7 +41,7 @@ export const navLinks = [
   { href: "/contacts", label: "Контакты" },
 ] as const;
 
-/** "Чем мы занимаемся" — the four pillars. */
+/** "Чем мы занимаемся" — the four pillars of the organizing team. */
 export const pillars = [
   {
     title: "Хакатоны",
@@ -69,83 +73,65 @@ export const pillars = [
   },
 ] as const;
 
-/** "Роли, которые мы набираем". */
-export const roles = [
+/** "Как проходит хакатон" — the three stages participants go through. */
+export const timeline = [
   {
-    title: "Организаторы мероприятий",
-    en: "Event Organizers",
-    description: "Превращаете замысел в безупречный ивент — от тайминга до атмосферы.",
+    title: "Регистрация",
+    en: "Registration",
+    dateRange: "13.07 (10:00) – 05.08 (23:59)",
+    start: "2026-07-13T10:00:00+05:00",
+    end: "2026-08-05T23:59:00+05:00",
+    description:
+      "Заполни форму — команда не обязательна, идея тоже. Главное — желание создавать и действовать.",
   },
   {
-    title: "Project Managers",
-    en: "Project Managers",
-    description: "Держите команды, дедлайны и цели в одном фокусе.",
+    title: "Онлайн-тур",
+    en: "Online round",
+    dateRange: "09.08 – 11.08",
+    start: "2026-08-09T00:00:00+05:00",
+    end: "2026-08-11T23:59:00+05:00",
+    description:
+      "Формируем команды, придумываем идею и разрабатываем решение под менторством специалистов.",
   },
   {
-    title: "Медицинские координаторы",
-    en: "Medical Coordinators",
-    description: "Связь с врачами и экспертами, медицинская достоверность задач.",
-  },
-  {
-    title: "SMM",
-    en: "Social Media",
-    description: "Голос ImpactLab в соцсетях — контент, охваты, комьюнити.",
-  },
-  {
-    title: "Дизайнеры",
-    en: "Designers",
-    description: "Айдентика, постеры, презентации и продуктовые интерфейсы.",
-  },
-  {
-    title: "Копирайтеры",
-    en: "Copywriters",
-    description: "Тексты, которые объясняют сложное просто и заряжают действовать.",
-  },
-  {
-    title: "Партнёр-менеджеры",
-    en: "Partnerships",
-    description: "Работа со спонсорами, вузами и медицинскими организациями.",
-  },
-  {
-    title: "Технические специалисты",
-    en: "Tech Specialists",
-    description: "Сайт, инфраструктура хакатонов и инструменты для участников.",
-  },
-  {
-    title: "HR / Community Managers",
-    en: "HR & Community",
-    description: "Подбор, онбординг и забота о людях внутри команды.",
+    title: "Оффлайн-тур",
+    en: "Offline round",
+    dateRange: "25.08",
+    start: "2026-08-25T09:00:00+05:00",
+    end: "2026-08-25T23:59:00+05:00",
+    description:
+      "Финальный день в Астане: дорабатываем прототип и защищаем проект перед жюри.",
   },
 ] as const;
 
-/** "Почему стоит присоединиться". */
+/** "Почему стоит участвовать". */
 export const reasons = [
   {
     title: "Реальный опыт",
     description:
-      "Вы не учитесь «понарошку» — вы запускаете настоящие мероприятия с реальной аудиторией и последствиями.",
+      "Ты не учишься «понарошку» — ты решаешь настоящую проблему здравоохранения и защищаешь рабочий прототип.",
     stat: "100%",
     statLabel: "практики",
   },
   {
     title: "Связи и нетворк",
     description:
-      "Врачи, основатели, менторы и сильная команда сверстников — круг, который остаётся с вами на годы.",
+      "Врачи, менторы, жюри и сильная команда сверстников — круг, который остаётся с вами на годы.",
     stat: "50+",
     statLabel: "контактов",
   },
   {
     title: "Проекты в портфолио",
     description:
-      "Каждый ивент — это кейс, который усиливает заявку в университет и резюме.",
+      "Хакатон — это кейс, который усиливает заявку в университет и резюме.",
     stat: "∞",
     statLabel: "возможностей",
   },
   {
-    title: "Личный рост",
+    title: "Призы и сертификаты",
     description:
-      "Лидерство, ответственность и навыки, которые невозможно получить за партой.",
-    stat: "10×",
-    statLabel: "скорость",
+      "Каждый участник получает сертификат, а лучшие команды — призы от организаторов и партнёров.",
+    stat: "🏆",
+    statLabel: "для лучших",
   },
 ] as const;

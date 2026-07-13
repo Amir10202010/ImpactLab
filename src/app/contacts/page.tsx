@@ -2,32 +2,26 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { site } from "@/lib/site";
+import { site, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Контакты",
   description:
-    "Свяжитесь с командой ImpactLab: почта, Instagram, Telegram. Подайте заявку и присоединяйтесь к команде.",
+    "Есть вопросы об ImpactLab Hackathon? Пишите в Instagram или WhatsApp — команда отвечает быстро.",
 };
 
 const channels = [
   {
-    label: "Почта",
-    value: site.contacts.email,
-    href: `mailto:${site.contacts.email}`,
-    hint: "Для партнёрств и вопросов",
-  },
-  {
     label: "Instagram",
-    value: "@impactlab.kz",
+    value: "@impact1ab",
     href: site.contacts.instagram,
-    hint: "Новости и закулисье",
+    hint: "Новости, анонсы и закулисье хакатона",
   },
   {
-    label: "Telegram",
-    value: "@impactlab_kz",
-    href: site.contacts.telegram,
-    hint: "Комьюнити и анонсы",
+    label: "WhatsApp",
+    value: site.contacts.whatsapp,
+    href: whatsappUrl,
+    hint: "Вопросы по регистрации и участию",
   },
 ];
 
@@ -40,15 +34,15 @@ export default function ContactsPage() {
           Давайте <span className="text-gradient">на связи</span>
         </>
       }
-      description="Хотите вступить в команду, предложить идею или стать партнёром? Выберите удобный канал — мы отвечаем быстро."
+      description="Есть вопросы об ImpactLab Hackathon — по регистрации, форматe или командам? Выберите удобный канал, мы отвечаем быстро."
     >
-      <div className="mx-auto max-w-4xl">
-        <div className="grid gap-4 sm:grid-cols-3">
+      <div className="mx-auto max-w-3xl">
+        <div className="grid gap-4 sm:grid-cols-2">
           {channels.map((channel, i) => (
             <Reveal key={channel.label} delay={i * 0.08}>
               <a
                 href={channel.href}
-                target={channel.href.startsWith("mailto") ? undefined : "_blank"}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="group glass flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan/40"
               >
@@ -69,14 +63,14 @@ export default function ContactsPage() {
         <Reveal delay={0.1}>
           <div className="glass glow-ring mt-10 flex flex-col items-center gap-5 rounded-3xl p-10 text-center">
             <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              Готовы присоединиться?
+              Готов участвовать?
             </h2>
             <p className="max-w-md text-pretty text-muted">
-              Заполните короткую заявку — мы свяжемся с вами и расскажем о
-              следующих шагах.
+              Заполни короткую форму регистрации — мы свяжемся с тобой и
+              расскажем о следующих шагах.
             </p>
             <Button href={site.applyUrl} external size="lg">
-              Подать заявку
+              Зарегистрироваться
               <span
                 aria-hidden
                 className="transition-transform duration-300 group-hover:translate-x-1"

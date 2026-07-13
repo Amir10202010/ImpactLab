@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { site } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Партнёры",
@@ -63,8 +63,8 @@ export default function SponsorsPage() {
               Напишите нам — пришлём презентацию и форматы.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Button href={`mailto:${site.contacts.email}`} size="lg">
-                Написать на почту
+              <Button href={whatsappUrl} external size="lg">
+                Написать в WhatsApp
               </Button>
               <Button href="/contacts" variant="secondary" size="lg">
                 Все контакты

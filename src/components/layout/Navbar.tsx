@@ -51,7 +51,7 @@ export function Navbar() {
 
         <div className="hidden md:block">
           <Button href={site.applyUrl} external size="md">
-            Подать заявку
+            Зарегистрироваться
           </Button>
         </div>
 
@@ -109,7 +109,7 @@ export function Navbar() {
             className="mt-3 w-full"
             onClick={() => setOpen(false)}
           >
-            Подать заявку
+            Зарегистрироваться
           </Button>
         </div>
       </div>

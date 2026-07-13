@@ -7,14 +7,14 @@ export function WhyJoin() {
     <section className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Почему стоит присоединиться"
+          eyebrow="Почему стоит участвовать"
           title={
             <>
               Это не строчка в резюме.{" "}
               <span className="text-gradient">Это трамплин.</span>
             </>
           }
-          description="Вы получаете то, чего не даёт ни один урок: ответственность, команду и результат, которым можно гордиться."
+          description="Ты получаешь то, чего не даёт ни один урок: ответственность, команду и результат, которым можно гордиться."
         />
 
         <div className="mt-16 grid gap-4 md:grid-cols-2">

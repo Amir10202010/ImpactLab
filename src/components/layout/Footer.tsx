@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, site } from "@/lib/site";
+import { navLinks, site, whatsappUrl } from "@/lib/site";
 import { Logo } from "./Logo";
 
 export function Footer() {
@@ -40,14 +40,6 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5">
                 <li>
                   <a
-                    href={`mailto:${site.contacts.email}`}
-                    className="text-sm text-muted transition-colors hover:text-ink"
-                  >
-                    {site.contacts.email}
-                  </a>
-                </li>
-                <li>
-                  <a
                     href={site.contacts.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -58,12 +50,12 @@ export function Footer() {
                 </li>
                 <li>
                   <a
-                    href={site.contacts.telegram}
+                    href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-muted transition-colors hover:text-ink"
                   >
-                    Telegram
+                    WhatsApp
                   </a>
                 </li>
               </ul>

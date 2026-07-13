@@ -14,19 +14,20 @@ export function FinalCTA() {
           >
             <div className="animate-aurora absolute left-1/2 top-1/2 h-[420px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(125,211,252,0.22),transparent),radial-gradient(closest-side,rgba(59,130,246,0.22),transparent)] blur-2xl" />
             <div className="bg-grid absolute inset-0 opacity-40" />
+            <div className="noise absolute inset-0" />
           </div>
 
           <h2 className="text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
-            Стань частью команды,{" "}
-            <span className="text-gradient">меняющей медицину</span>
+            Готов участвовать в{" "}
+            <span className="text-gradient">ImpactLab Hackathon?</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-            Мы только начинаем — и хотим, чтобы ты был с нами с самого первого
-            хакатона. Подай заявку за пару минут.
+            Команда и идея не обязательны — главное желание создавать,
+            учиться и действовать. Регистрация займёт пару минут.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Button href={site.applyUrl} external size="lg">
-              Подать заявку
+              Зарегистрироваться
               <span
                 aria-hidden
                 className="transition-transform duration-300 group-hover:translate-x-1"

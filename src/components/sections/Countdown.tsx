@@ -87,10 +87,10 @@ export function Countdown() {
       {time?.done ? (
         <div className="glass glow-ring rounded-3xl px-8 py-12 text-center">
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan">
-            Хакатон уже идёт
+            Регистрация закрыта
           </p>
           <p className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Мы начали 🚀
+            Увидимся на хакатоне 🚀
           </p>
         </div>
       ) : (

@@ -20,6 +20,7 @@ export function PageShell({ eyebrow, title, description, children }: Props) {
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 -z-10 h-80 w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(125,211,252,0.14),transparent)] blur-2xl"
       />
+      <div aria-hidden className="noise pointer-events-none absolute inset-0 -z-10" />
       <div className="mx-auto max-w-6xl px-5 pb-24 pt-36 sm:px-8 sm:pt-44">
         <header className="mx-auto max-w-2xl text-center">
           <Reveal>
