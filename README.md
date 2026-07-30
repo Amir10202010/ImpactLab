@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# ImpactLab
 
-First, run the development server:
+**Медицинские инновации, рождённые в Казахстане**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The website for ImpactLab — a youth initiative running healthcare hackathons,
+webinars and trainings for students in Astana, Kazakhstan.
+
+[**impact-lab-blue.vercel.app**](https://impact-lab-blue.vercel.app) · [Instagram](https://www.instagram.com/impact1ab)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06b6d4?logo=tailwindcss&logoColor=white)
+![Motion](https://img.shields.io/badge/Motion-12-f5c211)
+
+</div>
+
+## About
+
+ImpactLab is organised by students of NIS, BIL and RFMSh, and brings together pupils,
+university students, developers, doctors and researchers to build things that actually
+matter for healthcare.
+
+This repository is the public face of that: a marketing site with a live countdown to the
+registration deadline, an events page, a partners page and contacts. The content is in
+Russian — the language of the audience.
+
+## What's on the site
+
+- **Hero + mission** — what ImpactLab is and why it exists
+- **Countdown** — a live timer to the registration deadline, driven by a single ISO date
+- **What we do** — the pillars: hackathons, webinars, trainings, community
+- **Why join** and a **timeline** of how a hackathon weekend actually runs
+- **Events**, **Partners** and **Contacts** pages, with a WhatsApp deep link and a Google
+  Form registration CTA
+
+## Editing content without touching components
+
+Everything an organiser is likely to change lives in one file — [`src/lib/site.ts`](src/lib/site.ts):
+
+```ts
+export const site = {
+  hackathonDate: "2026-08-05T23:59:00+05:00", // retargets the countdown
+  hackathonLabel: "Регистрация до 5 августа 2026",
+  hackathonLocation: "Астана, Казахстан",
+  applyUrl: "https://forms.gle/…",             // the registration form
+  contacts: { whatsapp: "…", instagram: "…" },
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The section content — pillars, timeline steps, reasons to join — is exported from the same
+module as plain arrays, so adding a card means adding an object, not editing JSX.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 16 App Router with React 19 and TypeScript. Tailwind CSS 4 for styling, Motion for
+scroll reveals (`src/components/ui/Reveal.tsx` wraps the pattern so sections stay clean),
+`@vercel/analytics` for traffic. No database and no backend — the site is fully static and
+deploys to Vercel on push.
 
-## Learn More
+```
+src/app/                  routes: /, /events, /sponsors, /contacts
+src/components/sections/  Hero, Mission, WhatWeDo, WhyJoin, Timeline, Countdown, FinalCTA
+src/components/layout/    Navbar, Footer, Logo, PageShell
+src/components/ui/        Button, Badge, Icon, Reveal, SectionHeading
+src/lib/site.ts           all site content and configuration
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Running locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev     # http://localhost:3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build   # production build
+npm run lint    # eslint
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Amirkhan Sagyndyk](https://github.com/Amir10202010) for the ImpactLab organising team.
